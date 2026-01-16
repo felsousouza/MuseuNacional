@@ -55,13 +55,14 @@ nav ul li a:hover {
 #conteudo {
     width: 710px;
     float: left;
-
+    margin-bottom: 20px;/*ref2 */
 }
 aside {
     width: 350px;
     float: right;
     background: #ebe7dd;
-    padding-bottom: 30px
+    padding-bottom: 30px;
+    margin-bottom: 20px;/*ref1 */
 }
 section#visita {
     background: #cdc8b1;
@@ -85,12 +86,40 @@ section#galeria img {
     com o fundo que foi aplicado acima, direto no link"a" */
     margin-left: 2px;
     margin-top: 3px
-}   
+}
+article#video {
+    float: left;
+    width: 310px;
+    margin-left: 25px;
+}
+article#mapa {
+    float: left;
+    width: 310px;
+    margin-left: 37px;
+} 
+article#exposicoes {
+    float: left;
+    width: 310px;
+    margin: 15px 0 0 25px;
+
+} 
+article#historia {
+    float: left;
+    width: 310px;
+    margin: 15px 0 0 37px;
+
+}    
 h4 {
     color: #86521a;
     text-transform: uppercase;
     padding-bottom: 3px;
     margin-bottom: 0px;
+}
+h3 {
+    color: #227115
+    font-size: 1.0em;
+    margin-bottom: 15px;
+    text-transform: uppercase;
 }
 /* FORMULARIOS------------------------------------------------------------------------------ */
 input {
@@ -116,4 +145,27 @@ fieldset {
 legend {
     /*tira da tela a legenda para que o usuario nao veja no front */
     display:none
+}
+/* Rodape/Footer------------------------------------------------------------------------------ */
+footer {
+    clear: both;
+    padding: 20px 0 30px 0;
+    text-align: center;
+    /*o no-repeat abaixo esta fazendo com que apareça somente a parte de cima da imagem
+    fazendo uma linha acima do rodape */
+    background: url(../img/fundo-rodape.png) no-repeat center top;
+    /*ref1 = Nesta parte, tem um margin-top de 20px. Mas como o clear: both; esta sendo usado
+     nesta tag footer, aconteça a margin colapse, em que obriga a margin desse elemento(footer) ficar
+     colada na margin-bottom do elemento acima(aqui é o aside)
+     ****PARA APLICAR A MARGIN CORRETAMENTE, COLOCAREI ENTÃO MARGIN-BOTTOM NO ELEMENTO ASIDE**** /
+    margin-top: 20px;*/
+
+    /*ref2 = Mesma coisa que a ref1, só que agora é com o conteudo principal(#conteudo) pois se
+    tiver mais conteudo dentro dessa parte e nao for colocado o margin-bottom aqui também, ele vai ultrapassar o tamanho do aside
+    e assim o aside perde o efeito e volta o footer ficar colado, mas agora no conteudo.  */
+    
+}
+
+footer>p.links-rodape a{
+    padding: 2px 10px;
 }
